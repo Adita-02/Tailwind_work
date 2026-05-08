@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gourmet Gallery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+
+</head>
+<body>
+
+<style>
+  
+  .search-wrapper {
+    position: relative;
+    margin-right: 0.5rem;
+  }
+  .search-wrapper input {
+    border: 1.5px solid #d9c9a8;
+    border-radius: 999px;
+    padding: 0.3rem 1rem 0.3rem 2.2rem;
+    font-size: 0.82rem;
+    font-family: 'DM Mono', monospace;
+    background: #fffdf7;
+    color: #5a3d1e;
+    outline: none;
+    width: 160px;
+    transition: width 0.3s ease, border-color 0.2s;
+  }
+  .search-wrapper input:focus {
+    width: 210px;
+    border-color: #c0522a;
+  }
+  .search-wrapper .fa-search {
+    position: absolute; left: 0.65rem; top: 50%;
+    transform: translateY(-50%);
+    color: #c0522a; font-size: 0.75rem;
+    pointer-events: none;
+  }
+  .btn-wish { transition: color 0.2s, transform 0.2s; }
+ 
+</style>
+  <!-- Navbar -->
+
+  
+<div class="navbar shadow-sm" style="background-color: #fdf6ec;">
+  <div class="navbar-start">
+    <div class="dropdown">
+      <div tabindex="0" role="button" class="btn btn-ghost lg:hidden" style="background-color:#c0522a; color:white;">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
+        </svg>
+      </div>
+      <ul tabindex="-1" class="menu menu-sm dropdown-content bg-base-100 z-1 mt-3 w-52 p-2 shadow rounded-full">
+        <li><a>PRODUCTS</a></li>
+        <li>
+          <a>RECIPE</a>
+          <ul class="p-2">
+            <li><a>Submenu 1</a></li>
+            <li><a>Submenu 2</a></li>
+          </ul>
+        </li>
+        <li><a>SUSTAINABILITY</a></li>
+        <li><a>ABOUT US</a></li>
+      </ul>
+    </div>
+    <a class="btn btn-ghost text-xl font-serif font-bold rounded-full">
+      <i class="fa-brands fa-glide" style="color: rgb(137, 110, 53);"></i><br>GGallery
+    </a>
+  </div>
+
+  <div class="navbar-center hidden lg:flex">
+    <ul class="menu menu-horizontal px-1 font-bold font-serif">
+      <li><a>PRODUCTS</a></li>
+      <li>
+        <details>
+          <summary>RECIPES</summary>
+          <ul class="p-2 bg-base-100 w-40 z-1">
+            <li><a>Submenu 1</a></li>
+            <li><a>Submenu 2</a></li>
+          </ul>
+        </details>
+      </li>
+      <li><a>SUSTAINABILITY</a></li>
+      <li><a>ABOUT US</a></li>
+    </ul>
+  </div>
+
+  <div class="navbar-end gap-1">
+    <!-- Search bar -->
+    <div class="search-wrapper hidden lg:block">
+      <i class="fa fa-search"></i>
+      <input type="text" placeholder="Search foods…" />
+    </div>
+
+    <!-- Wishlist button -->
+    <button class="btn rounded-full btn-wish" onclick="this.classList.toggle('loved')">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="size-[1.2em]">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+      </svg>
+    </button>
+
+    <a class="btn rounded-full font-serif">CONTACT US</a>
+  </div>
+</div>
+
+
+<!-- Body -->
+
+<div class="relative overflow-hidden w-full rounded-ml" style="background-color: #fffdf7;">
+
+ 
+  <div id="slider" class="flex transition-transform duration-500 ease-in-out">
+
+   
+    <div class="card lg:card-side bg-base-100 shadow-sm min-w-full overflow-hidden"style="background-color: #fffdf7;">
+  <figure class="lg:w-1/2 min-h-[400px] lg:min-h-full overflow-hidden">
+    <img class="w-full h-full object-cover" src="images/img1.webp" alt="Sauce 1" />
+  </figure>
+  <div class="card-body lg:w-1/2">
+    <h2 class="relative font-bold text-stone-900 mb-3 text-6xl md:text-7xl" style="font-family:'Playfair Display',serif;">
+      "Eat Smart.<em style="font-style:italic;color:#c0522a;"><br>Live</em> Blood."
+    </h2>
+    <p class="relative text-amber-900 " style="font-family:'DM Mono',monospace; font-size: xx-large;">
+      Gourmet Gallery goes beyond the taste. 
+      We uncover the nutritional science behind the foods you love — calories, macros, vitamins, fiber and more. 
+      Whether you're managing your diet or simply curious, we make nutrition simple, visual and fun.
+    </p>
+    <!-- <div class="card-actions justify-end">
+      <button class="btn btn-primary">More</button>
+    </div> -->
+  </div>
+</div>
+
+
+    <div class="card lg:card-side bg-base-100 shadow-sm min-w-full overflow-hidden">
+  <figure class="lg:w-1/2 min-h-[400px] lg:min-h-full overflow-hidden">
+    <img class="w-full h-full object-cover" src="images/img2.webp" alt="Sauce 2" />
+  </figure>
+   <div class="card-body lg:w-1/2">
+        <h2 class="relative font-bold text-stone-900 mb-3 text-7xl md:text-7xl" style="font-family:'Playfair Display',serif;">
+          "Real Food.<em style="font-style:italic;color:#c0522a;"><br> Real Nutrition.</em> Real Life."
+        </h2>
+        <p class="relative text-amber-900" style="font-family:'DM Mono',monospace; font-size: xx-large;">
+        Welcome to Gourmet Gallery — your go-to guide for nutritious, delicious food. Explore the health benefits, calorie breakdowns, vitamins, 
+        and minerals packed inside everyday ingredients and whole foods. Because eating well should never mean eating boring.
+          <br> 
+        </p>
+        <!-- <div class="card-actions justify-end">
+          <button class="btn btn-primary">More</button>
+        </div> -->
+      </div>
+    </div>
+
+
+   <div class="card lg:card-side bg-base-100 shadow-sm min-w-full overflow-hidden">
+  <figure class="lg:w-1/2 min-h-[400px] lg:min-h-full overflow-hidden">
+    <img class="w-full h-full object-cover" src="images/img3.webp" alt="Sauce 3" />
+  </figure>
+   <div class="card-body lg:w-1/2">
+        <h2 class="relative font-bold text-stone-900 mb-3 text-7xl md:text-7xl" style="font-family:'Playfair Display',serif;">
+          "Know What's On<em style="font-style:italic;color:#c0522a;"><br> Your Plate."</em>
+        </h2>
+        <p class="relative text-amber-900" style="font-family:'DM Mono',monospace; font-size: xx-large;">
+        Discover the power of whole foods at Gourmet Gallery. From protein-packed legumes to antioxidant-rich berries — 
+        we break down the nutrition behind every bite so you can make smarter, healthier choices every single day.
+         
+        </p>
+        <!-- <div class="card-actions justify-end">
+          <button class="btn btn-primary">More</button>
+        </div> -->
+      </div>
+    </div>
+
+
+   <div class="card lg:card-side bg-base-100 shadow-sm min-w-full overflow-hidden">
+  <figure class="lg:w-1/2 min-h-[400px] lg:min-h-full overflow-hidden">
+    <img class="w-full h-full object-cover" src="images/img4.webp" alt="Sauce 4" />
+  </figure>
+   <div class="card-body lg:w-1/2">
+        <h2 class="relative font-bold text-stone-900 mb-3 text-7xl md:text-7xl" style="font-family:'Playfair Display',serif;">
+          "Fuel Your Body.<em style="font-style:italic;color:#c0522a;"><br>Feed Your Soul."</em>
+        </h2>
+        <p class="relative text-amber-900" style="font-family:'DM Mono',monospace; font-size: xx-large;">
+       Your body deserves the best fuel. At Gourmet Gallery, explore a rich collection of nutrient-dense foods — 
+       from leafy greens to superfoods — with detailed nutrition profiles, health benefits, and meal ideas. 
+       Start your journey to a healthier you today.
+   
+        </p>
+        <!-- <div class="card-actions justify-end">
+          <button class="btn btn-primary">More</button>
+        </div> -->
+      </div>
+    </div>
+
+
+  </div>
+
+  <!-- LEFT BUTTON -->
+  <button onclick="slide(-1)"
+    class="absolute left-2 top-1/2 -translate-y-1/2 bg-white border border-amber-300 shadow-md rounded-full w-10 h-10 flex items-center justify-center text-amber-700 text-xl hover:bg-amber-100 z-10">
+    ‹
+  </button>
+
+  <!-- RIGHT BUTTON -->
+  <button onclick="slide(1)"
+    class="absolute right-2 top-1/2 -translate-y-1/2 bg-white border border-amber-300 shadow-md rounded-full w-10 h-10 flex items-center justify-center text-amber-700 text-xl hover:bg-amber-100 z-10">
+    ›
+  </button>
+
+</div>
+   
+
+
+
+<!-- hover card -->
+<div class="grid grid-cols-3 m-4 gap-4 p-6 rounded-xl" style="background-color: #fdf6ec;">
+  <!-- card 1 -->
+ <div class="card bg-base-100 w-96 shadow-md">
+  <figure>
+    <img
+      src="images/img5.webp"
+      alt="Shoes" />
+  </figure>
+  <div class="card-body">
+     <h2 class="font-serif font-bold text-lg">
+    Oats
+      <!-- <div class="badge badge-secondary">NEW</div> -->
+    </h2>
+    <p class="font-mono">Oats are a whole grain cereal crop that has been a nutritious staple food for centuries. They are most commonly eaten as oatmeal or porridge — made by cooking rolled or steel-cut oats in water or milk until soft and creamy. Oats have a mild, 
+      slightly nutty flavor that pairs beautifully with toppings like honey, fruits, nuts, cinnamon, or brown sugar.</p>
+    <div class="card-actions justify-end">
+    <div class="badge badge-xl" style="background-color: #9d4424; color: white; border: none;">+</div>
+    <div class="badge badge-xl" style="background-color: #9d4424; color: white; border: none;">$2.75</div>
+    </div>
+  </div>
+</div>
+
+<!-- card 2 -->
+<div class="card bg-base-100 w-96 shadow-md">
+  <figure>
+    <img
+      src="images/img6.webp"
+      alt="Shoes" />
+  </figure>
+  <div class="card-body">
+    <h2 class="font-serif font-bold text-lg">
+      Soup
+      <!-- <div class="badge badge-secondary">NEW</div> -->
+    </h2>
+    <p class="font-mono">A clean, warm, fresh, and comforting food. The bowl & spoon symbolize wholesome meals and comfort food, while the clean shapes reflect everyday healthy dining. The balanced form expresses care and sustainability, 
+      and the green + orange palette delivers a sense of health, energy, and fresh taste.</p>
+    <div class="card-actions justify-end">
+      <div class="badge badge-xl" style="background-color: #9d4424; color: white; border: none;">+</div>
+      <div class="badge badge-xl" style="background-color: #9d4424; color: white; border: none;">$2.5</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- card 3 -->
+<div class="card bg-base-100 w-96 shadow-md">
+  <figure>
+    <img
+      src="images/img7.webp"
+      alt="Shoes" />
+  </figure>
+  <div class="card-body">
+     <h2 class="font-serif font-bold text-lg">
+    Curry
+      <!-- <div class="badge badge-secondary">NEW</div> -->
+    </h2>
+    <p class="font-mono">A spiced dish originating from South and Southeast Asia, made with a blend of aromatic spices like turmeric, 
+      cumin, and chili. Served over rice or with bread, it can be mild and creamy or fiery hot.</p>
+    <div class="card-actions justify-end">
+  <div class="badge badge-xl" style="background-color: #9d4424; color: white; border: none;">+</div>
+  <div class="badge badge-xl" style="background-color: #9d4424; color: white; border: none;">$1.22</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- card 4 -->
+<div class="card bg-base-100 w-96 shadow-md">
+  <figure>
+    <img
+      src="images/img9.webp"
+      alt="Shoes" />
+  </figure>
+  <div class="card-body">
+      <h2 class="font-serif font-bold text-lg">
+      Boiled Egg
+      <!-- <div class="badge badge-secondary">NEW</div> -->
+    </h2>
+    <p class="font-mono">Minimal flat vector illustration of a soft boiled egg with a runny yolk dripping from the top, served in a red egg cup. Concept of healthy breakfast, morning meal, protein food, and simple kitchen nutrition.
+       Isolated colorful food illustration suitable for menus, recipes, packaging, and breakfast themed designs.</p>
+    <div class="card-actions justify-end">
+     <div class="badge badge-xl" style="background-color: #9d4424; color: white; border: none;">+</div>
+    <div class="badge badge-xl" style="background-color: #9d4424; color: white; border: none;">$2.35</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- card 5 -->
+<div class="card bg-base-100 w-96 shadow-md">
+  <figure>
+    <img
+      src="images/img10.webp"
+      alt="Shoes" />
+  </figure>
+  <div class="card-body">
+     <h2 class="font-serif font-bold text-lg">
+     Milk Rice
+      <!-- <div class="badge badge-secondary">NEW</div> -->
+    </h2>
+    <p class="font-mono">Milk rice is a comforting, creamy dish made by cooking rice slowly in milk instead of plain water, allowing the grains to absorb the milk and become soft, thick, and rich. 
+      It is sweetened with sugar and often flavored with vanilla, cinnamon, cardamom, or a pinch of salt to balance the sweetness.</p>
+    <div class="card-actions justify-end">
+     <div class="badge badge-xl" style="background-color: #9d4424; color: white; border: none;">+</div>
+     <div class="badge badge-xl" style="background-color: #9d4424; color: white; border: none;">$1.75</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- card 6 -->
+<div class="card bg-base-100 w-96 shadow-md">
+  <figure>
+    <img
+      src="images/img8.webp"
+      alt="Shoes" />
+  </figure>
+  <div class="card-body">
+     <h2 class="font-serif font-bold text-lg">
+      Stew
+      <!-- <div class="badge badge-secondary">NEW</div> -->
+    </h2>
+    <p class="font-mono">A thick, hearty dish made by slow-cooking chunks of meat and vegetables in a small amount of liquid until everything is tender and the flavors meld together. 
+      Thicker than soup, it's a meal on its own.</p>
+    <div class="card-actions justify-end">
+  <div class="badge badge-xl" style="background-color: #9d4424; color: white; border: none;">+</div>
+  <div class="badge badge-xl" style="background-color: #9d4424; color: white; border: none;">$2.5</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- card 7 -->
+<div class="card bg-base-100 w-96 shadow-md">
+  <figure>
+    <img
+      src="images/img14.webp"
+      alt="Shoes" />
+  </figure>
+  <div class="card-body">
+     <h2 class="font-serif font-bold text-lg">
+    Salad
+      <!-- <div class="badge badge-secondary">NEW</div> -->
+    </h2>
+    <p class="font-mono">
+A fresh dish typically made with leafy greens, vegetables, fruits, nuts, and dressing. 
+It ranges from simple garden salads to hearty classics like Caesar, Greek, or Nicoise salad.</p>
+    <div class="card-actions justify-end">
+  <div class="badge badge-xl" style="background-color: #9d4424; color: white; border: none;">+</div>
+  <div class="badge badge-xl" style="background-color: #9d4424; color: white; border: none;">$2.05</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- card 8 -->
+<div class="card bg-base-100 w-96 shadow-md">
+  <figure>
+    <img
+      src="images/img12.webp"
+      alt="Shoes" />
+  </figure>
+  <div class="card-body">
+     <h2 class="font-serif font-bold text-lg">
+    Bread
+      <!-- <div class="badge badge-secondary">NEW</div> -->
+    </h2>
+    <p class="font-mono">One of humanity's oldest foods — made from flour, water, yeast, and salt.
+       From baguettes to sourdough to naan, bread takes thousands of forms and is a daily staple for most of the world.</p>
+    <div class="card-actions justify-end">
+  <div class="badge badge-xl" style="background-color: #9d4424; color: white; border: none;">+</div>
+  <div class="badge badge-xl" style="background-color: #9d4424; color: white; border: none;">$2.25</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- card 9 -->
+<div class="card bg-base-100 w-96 shadow-md">
+  <figure>
+    <img
+      src="images/img13.webp"
+      alt="Shoes" />
+  </figure>
+  <div class="card-body">
+     <h2 class="font-serif font-bold text-lg">
+     Tacos
+      <!-- <div class="badge badge-secondary">NEW</div> -->
+    </h2>
+    <p class="font-mono">A Mexican street food made of a small corn or flour tortilla filled with seasoned meat,
+       beans, cheese, salsa, and fresh toppings like cilantro and lime. Simple, bold, and endlessly customizable.</p>
+    <div class="card-actions justify-end">
+  <div class="badge badge-xl" style="background-color: #9d4424; color: white; border: none;">+</div>
+  <div class="badge badge-xl" style="background-color: #9d4424; color: white; border: none;">$3.5</div>
+    </div>
+  </div>
+</div>
+
+
+
+</div>
+
+<div class="flex justify-center">
+  <div class="dropdown dropdown-center">
+    <div tabindex="0" role="button" class="btn m-1 text-serif text-bold">More details ➡️</div>
+    <ul tabindex="-1" class="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
+    
+    </ul>
+  </div>
+</div>
+<!-- Footer -->
+  <footer class="footer footer-horizontal footer-center rounded p-10" style="background-color: #66543e; color: #f5e6c8;">
+  <nav class="grid grid-flow-col gap-4 font-serif font-bold">
+    <a class="link link-hover" style="color: #f5c26b;">About us</a>
+    <a class="link link-hover" style="color: #f5c26b;">Contact</a>
+    <a class="link link-hover" style="color: #f5c26b;">Jobs</a>
+    
+  </nav>
+  <nav>
+    <div class="grid grid-flow-col gap-4">
+      <a>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          class="fill-current">
+          <path
+            d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"></path>
+        </svg>
+      </a>
+      <a>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          class="fill-current">
+          <path
+            d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"></path>
+        </svg>
+      </a>
+      <a>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          class="fill-current">
+          <path
+            d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"></path>
+        </svg>
+      </a>
+    </div>
+  </nav>
+  <aside>
+    <p>Copyright © Spring-2026  - All right reserved by Gourmet_Gallery</p>
+  </aside>
+</footer>
+
+
+<script>
+  let current = 0;
+  const total = 4; // change to number of slides
+
+  function slide(dir) {
+    current = (current + dir + total) % total;
+    document.getElementById('slider').style.transform = `translateX(-${current * 100}%)`;
+  }
+</script>
+</body>
+</html>
